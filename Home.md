@@ -25,9 +25,9 @@
 
 - **[[1. Installation]]** — Installing the plugin and enabling it in your project
 - **[[2. Getting Started]]** — Your first `SpatialAudioPlayer3D` in 5 minutes
-- **[[3. SpatialAudioPlayer3D Reference]]** — All exported properties and methods
-- **[[4. AcousticBody Reference]]** — Giving surfaces acoustic properties
-- **[[5. AcousticMaterial Reference]]** — Absorption, scattering, and transmission settings
+- **[[3. SpatialAudioPlayer3D Node]]** — All exported properties and methods
+- **[[4. AcousticBody Node]]** — Giving surfaces acoustic properties
+- **[[5. AcousticMaterial Resource]]** — Absorption, scattering, and transmission settings
 - **[[6. Material Presets]]** — The 11 built-in acoustic material presets
 - **[[7. Signals Reference]]** — Every signal, with arguments and use cases
 - **[[8. Debug Tools]]** — In-editor visualisation and runtime overlay
