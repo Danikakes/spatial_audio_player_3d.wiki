@@ -11,15 +11,16 @@
 ## Manual Installation
 
 1. Download or clone this repository.
-2. Copy the `addons/danikakes.spatial_audio/` folder into your project's `addons/` directory.
+2. Copy the `addons/spatial_audio_extended/` folder into your project's `addons/` directory.
 
  ```
  your_project/
  └── addons/
- └── danikakes.spatial_audio/
+ └── spatial_audio_extended/
  ├── plugin.cfg
  ├── plugin.gd
  ├── spatial_audio_player_3d.gd
+ ├── spatial_reflection_navigation_agent_3d.gd
  ├── acoustic_body.gd
  ├── acoustic_material.gd
  ├── presets/
@@ -37,6 +38,7 @@
 After enabling the plugin you should see:
 
 - `SpatialAudioPlayer3D` available in the **Add Node** dialog (under Node3D → AudioStreamPlayer3D).
+- `SpatialReflectionNavigationAgent3D` available in the **Add Node** dialog.
 - `AcousticBody` available in the **Add Node** dialog (under Node).
 - A new **"Add AcousticBody"** button appearing in the Inspector when a `CollisionShape3D` or `CSGShape3D` is selected.
 
