@@ -33,13 +33,13 @@ With the node selected, you'll see several new export groups. Sensible defaults 
 
 ---
 
-## Step 3 — Give your walls acoustic properties (optional but recommended)
+## Step 3 — Give your walls acoustic properties
 
 For occlusion and reverb to react to surface type, add an `AcousticBody` to your collision geometry:
 
 1. Select a `StaticBody3D` (or `CSGShape3D`) in your scene.
 2. Click **Add Child Node** → `AcousticBody`.
-3. In the `AcousticBody` Inspector, click the `acoustic_material` slot and load one of the **built-in presets** from `addons/danikakes.spatial_audio/presets/` (e.g. `concrete.tres`).
+3. In the `AcousticBody` Inspector, click the `acoustic_material` slot and load one of the **built-in presets** from `addons/spatial_audio_extended/presets/` (e.g. `concrete.tres`).
 
 Repeat for every distinct surface type (walls, floor, glass partitions, etc.). Surfaces without an `AcousticBody` use the player's `fallback_transmission` value.
 
@@ -47,7 +47,7 @@ Repeat for every distinct surface type (walls, floor, glass partitions, etc.). S
 
 ---
 
-## Step 4 — (Optional) Enable the debug overlay during development
+## Step 4 — Enable the debug overlay during development
 
 Select your `SpatialAudioPlayer3D` and in the **Debug** export group, enable:
 
@@ -56,6 +56,22 @@ Select your `SpatialAudioPlayer3D` and in the **Debug** export group, enable:
 - `display_debug_info` — on-screen HUD showing distance, reverb, occlusion, etc.
 
 Press **F1** (default) while playing to toggle all effects on/off for an A/B comparison.
+
+---
+
+## Step 5 — Reflected proxy pathing around corners (experimental)
+
+If you want corner-aware reflected audio routing:
+
+1. Add `SpatialReflectionNavigationAgent3D` at the source location.
+2. Add your `SpatialAudioPlayer3D` as a child of the agent (or assign it via `audio_player_node`).
+3. Enable `move_audio_player`.
+4. Set `navigation_profile` to:
+   - `HALLWAYS` for tight indoor corridors.
+   - `OPEN_AREAS` for open maps.
+5. Use debug overlays to validate bounds/pathing.
+
+See **[[SpatialReflectionNavigationAgent3D Reference]]** for full configuration.
 
 ---
 
