@@ -131,10 +131,28 @@ $MySpatialAudio.spatial_audio_playback_started.connect(func():
 | `reverb_wetness` | `float` | Current target reverb wetness (0–1). |
 | `reverb_damping` | `float` | Current target reverb damping (0–1). |
 | `wall_count` | `int` | Number of walls currently occluding the sound. |
+| `navigation_proxy_active` | `bool` | `true` when external reflected proxy navigation debug data is attached. |
+| `navigation` | `Dictionary` | Proxy-navigation diagnostics from `SpatialReflectionNavigationAgent3D` (present only when active). |
 
 ```gdscript
 $MySpatialAudio.display_debug_info = true
 $MySpatialAudio.spatial_audio_debug.connect(func(info):
- $DebugLabel.text = "Distance: %.1f m | Walls: %d" % [info.distance, info.wall_count]
+ var nav_state := "OFF"
+ if info.get("navigation_proxy_active", false):
+  nav_state = "ON"
+ $DebugLabel.text = "Distance: %.1f m | Walls: %d | Nav: %s" % [info.distance, info.wall_count, nav_state]
 )
 ```
+
+---
+
+## SpatialReflectionNavigationAgent3D Signals
+
+When using reflected proxy routing, the navigation agent emits:
+
+| Signal | Arguments | Description |
+|---|---|---|
+| `path_updated(path_world, direct_path)` | `PackedVector3Array`, `bool` | Emitted whenever a path solve succeeds. |
+| `path_failed(origin_world, target_world)` | `Vector3`, `Vector3` | Emitted when solve fails while direct line is blocked. |
+| `audio_proxy_position_updated(proxy_world)` | `Vector3` | Emitted after proxy position updates. |
+| `graph_rebuilt(point_count)` | `int` | Emitted when the sampled graph is rebuilt. |
