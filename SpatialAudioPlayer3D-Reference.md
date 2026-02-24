@@ -115,7 +115,7 @@ The falloff curve used between the inner radius and the outer boundary.
 | `autoplay_fade_in_speed` | `float` (0.1–40) | `6.0` | Lerp speed used specifically for the autoplay fade-in. |
 | `lerp_speed` | `float` (1–20) | `15.0` | How quickly effect values (reverb, lowpass, volume) interpolate toward their targets. Higher = snappier. |
 | `custom_listener_target` | `Node3D` | `null` | Override the default listener (active `Camera3D`) with a custom node. |
-| `occluded_lowpass_cutoff` | `int` (Hz) | `600` | Lowpass cutoff frequency when the listener is fully occluded. |
+| `occluded_lowpass_cutoff_minimum` | `int` (Hz) | `600` | Minimum lowpass cutoff frequency when the listener is fully occluded. |
 | `open_lowpass_cutoff` | `int` (Hz) | `20000` | Lowpass cutoff frequency when there is a clear line of sight. |
 | `update_frequency` | `float` (s) | `0.2` | How often geometry is re-sampled and effects recalculated. Increase for static emitters to save CPU. |
 | `audio_bus_prefix` | `String` | `"SpatialBus"` | Prefix for the dynamically created audio bus. |
@@ -156,6 +156,21 @@ Disables (or re-enables) all spatial audio effects across **every** `SpatialAudi
 # Disable all spatial effects globally
 SpatialAudioPlayer3D.set_global_effects_disabled(true)
 ```
+
+### External Integration Methods (Proxy/Navigation)
+
+These are used by external systems such as `SpatialReflectionNavigationAgent3D` to coordinate reflection routing without fighting internal attenuation/occlusion logic.
+
+| Method | Description |
+|---|---|
+| `set_external_volume_db_offset(offset_db: float) -> void` | Applies extra dB offset on top of internal attenuation. |
+| `get_external_volume_db_offset() -> float` | Returns current external dB offset. |
+| `clear_external_volume_db_offset() -> void` | Clears external dB offset back to `0.0`. |
+| `set_external_occlusion_hold(seconds: float) -> void` | Temporarily holds occlusion open for transition smoothing. |
+| `clear_external_occlusion_hold() -> void` | Clears any active external occlusion hold. |
+| `is_external_occlusion_held() -> bool` | Returns whether external occlusion hold is currently active. |
+| `set_external_navigation_debug_data(active: bool, info: Dictionary = {}) -> void` | Injects navigation/proxy diagnostics for the debug HUD's Navigation dropdown. |
+| `clear_external_navigation_debug_data() -> void` | Clears injected external navigation diagnostics. |
 
 ---
 
