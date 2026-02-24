@@ -54,10 +54,22 @@ When `display_debug_info` is enabled, a panel appears on-screen whenever the lis
 | Effects | Whether effects are on/off per-instance and globally |
 | Bus | The name and index of the dynamically created audio bus |
 | Ray mode | Distribution type and omni ray count |
+| Navigation proxy | Proxy-routing diagnostics injected by `SpatialReflectionNavigationAgent3D` while reflected proxy mode is active |
 
 ### Multiple Sources
 
 When multiple `SpatialAudioPlayer3D` nodes all have `display_debug_info` enabled, their panels are stacked in a shared scrollable container in the top-left corner of the screen. Each panel can be individually minimised.
+
+### Navigation Dropdown (Proxy Mode)
+
+When a `SpatialAudioPlayer3D` is being driven by `SpatialReflectionNavigationAgent3D` in reflected proxy mode, the HUD shows a **Navigation** dropdown with:
+
+- Agent name and navigation profile
+- Path point count, path length, direct distance, and detour ratio
+- Graph point/edge counts
+- Proxy waypoint index and distances to listener/origin/target
+- Backoff and spring-arm state
+- Current solve rate (Hz)
 
 ---
 
@@ -97,7 +109,8 @@ func _ready():
 
 func _on_debug_info(info: Dictionary):
  # info.keys(): distance, volume_db_target, lowpass_cutoff,
- # reverb_room_size, reverb_wetness, reverb_damping, wall_count
+ # reverb_room_size, reverb_wetness, reverb_damping, wall_count,
+ # navigation_proxy_active, navigation
  %DistanceLabel.text = "%.1f m" % info.distance
 ```
 
