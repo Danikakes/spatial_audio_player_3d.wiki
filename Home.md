@@ -1,6 +1,6 @@
 # Spatial Audio Extended — Wiki
 
-> **Version 2.3.9** · by [danikakes](https://github.com/Danikakes) · Godot 4.6
+> **Version 3.0.0** · by [danikakes](https://github.com/danikakes) · Godot 4.x
 
 **Spatial Audio Extended** is an advanced, drop-in replacement for Godot's built-in `AudioStreamPlayer3D` that adds physically-inspired, real-time spatial audio effects to your 3D games.
 
@@ -16,6 +16,7 @@
 | **Air Absorption** | Distance-based high-frequency rolloff for realism at range |
 | **Sound Speed Delay** | Realistic propagation delay for one-shot sounds (gunshots, explosions, etc.) |
 | **Acoustic Materials** | Physics-based surface properties (absorption, scattering, transmission) with 11 built-in presets |
+| **Reflection Navigation Agent (Experimental)** | `SpatialReflectionNavigationAgent3D` routes reflected proxy audio around corners in full 3D space |
 | **Debug Overlay** | Runtime HUD, in-editor ray visualisation, radius wireframes, and A/B effect toggle |
 | **Rich Signals** | Zone transitions, occlusion, reverb, air absorption, playback, and diagnostics |
 
@@ -23,15 +24,16 @@
 
 ## Quick Links
 
-- **[[1. Installation]]** — Installing the plugin and enabling it in your project
-- **[[2. Getting Started]]** — Your first `SpatialAudioPlayer3D` in 5 minutes
-- **[[3. SpatialAudioPlayer3D Node]]** — All exported properties and methods
-- **[[4. AcousticBody Node]]** — Giving surfaces acoustic properties
-- **[[5. AcousticMaterial Resource]]** — Absorption, scattering, and transmission settings
-- **[[6. Material Presets]]** — The 11 built-in acoustic material presets
-- **[[7. Signals Reference]]** — Every signal, with arguments and use cases
-- **[[8. Debug Tools]]** — In-editor visualisation and runtime overlay
-- **[[9. Tips & Recipes]]** — Common patterns and performance advice
+- **[[Installation]]** — Installing the plugin and enabling it in your project
+- **[[Getting Started]]** — Your first `SpatialAudioPlayer3D` in 5 minutes
+- **[[SpatialAudioPlayer3D Reference]]** — All exported properties and methods
+- **[[SpatialReflectionNavigationAgent3D Reference]]** — Corner-aware reflected proxy pathing in 3D
+- **[[AcousticBody Reference]]** — Giving surfaces acoustic properties
+- **[[AcousticMaterial Reference]]** — Absorption, scattering, and transmission settings
+- **[[Material Presets]]** — The 11 built-in acoustic material presets
+- **[[Signals Reference]]** — Every signal, with arguments and use cases
+- **[[Debug Tools]]** — In-editor visualisation and runtime overlay
+- **[[Tips & Recipes]]** — Common patterns and performance advice
 
 ---
 
@@ -42,6 +44,9 @@ SpatialAudioPlayer3D ← drop-in replacement for AudioStreamPlayer3D
 ├── (internal raycasts created automatically)
 └── …
 
+SpatialReflectionNavigationAgent3D (experimental)
+└── SpatialAudioPlayer3D (proxied reflected playback)
+
 CollisionObject3D / CSGShape3D (your wall, floor, prop…)
 └── AcousticBody ← add this to give the surface sound properties
  └── [AcousticMaterial] ← assign a preset .tres or create your own
@@ -51,6 +56,6 @@ CollisionObject3D / CSGShape3D (your wall, floor, prop…)
 
 ## Compatibility
 
-- **Godot 4.x** (developed and tested on Godot 4.6+)
+- **Godot 4.x** (developed and tested on Godot 4.3+)
 - Works with all renderer backends (Forward+, Mobile, Compatibility)
 - `@tool` — live preview in the editor
