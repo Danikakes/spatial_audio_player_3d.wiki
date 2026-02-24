@@ -3,7 +3,7 @@
 The plugin ships with 11 built-in `AcousticMaterial` presets as `.tres` files located at:
 
 ```
-addons/danikakes.spatial_audio/presets/
+addons/spatial_audio_extended/presets/
 ```
 
 All values are physically derived from acoustic literature. You can use them as-is, or duplicate and tweak them for your project.
@@ -93,7 +93,7 @@ Rock has high scattering (0.20), making reflections more diffuse and cave-like r
 
 ```gdscript
 # Load from disk (returns the shared resource — duplicate if you want to modify)
-var mat = load("res://addons/danikakes.spatial_audio/presets/concrete.tres")
+var mat = load("res://addons/spatial_audio_extended/presets/concrete.tres")
 
 # Or use the static constructor (returns a new instance each time)
 var mat = AcousticMaterial.preset_concrete()
